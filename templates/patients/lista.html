@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Patients - Liste{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Liste des patients</h2>
+
+<a href="{{ url_for('patients.nuevo') }}" class="btn btn-success mb-3">
+    <i class="bi bi-plus-lg"></i> Ajouter un patient
+</a>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Patients enregistrés</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Date de naissance</th>
+                        <th>Téléphone</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if patients %}
+                        {% for patient in patients %}
+                        <tr>
+                            <td>{{ patient.id }}</td>
+                            <td>{{ patient.nom }}</td>
+                            <td>{{ patient.prenom }}</td>
+                            <td>
+                                {% if patient.date_naissance %}
+                                    {{ patient.date_naissance.strftime('%d/%m/%Y') }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>{{ patient.telephone or '-' }}</td>
+                            <td class="text-center">
+                                <a href="{{ url_for('patients.detalle', id=patient.id) }}"
+                                   class="btn btn-sm btn-info" title="Détails">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{{ url_for('patients.editar', id=patient.id) }}"
+                                   class="btn btn-sm btn-warning" title="Modifier">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form method="POST" action="{{ url_for('patients.delete', id=patient.id) }}"
+                                      class="d-inline delete-form">
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Supprimer">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                Aucun patient enregistré pour le moment.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

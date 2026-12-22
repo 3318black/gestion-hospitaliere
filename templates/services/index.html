@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import list_page, action_buttons, empty_row %}
+{% block title %}Services{% endblock %}
+{% block content %}
+{% call list_page("Services", url_for('services.form'), "Ajouter un service", ["Nom", "Description", "Médecins", "Chambres"]) %}
+  {% for s in services %}
+  <tr>
+    <td><strong>{{ s.nom }}</strong></td>
+    <td>{{ s.description or '-' }}</td>
+    <td>{{ s.medecins|length }}</td>
+    <td>{{ s.chambres|length }}</td>
+    <td class="text-center">{{ action_buttons(url_for('services.form', id=s.id), url_for('services.supprimer', id=s.id)) }}</td>
+  </tr>
+  {% else %}
+  {{ empty_row(5, "Aucun service enregistré pour le moment.") }}
+  {% endfor %}
+{% endcall %}
+{% endblock %}

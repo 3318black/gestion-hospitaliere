@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Détails - {{ patient.prenom }} {{ patient.nom }}{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Détails du patient</h2>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">{{ patient.prenom }} {{ patient.nom }}</h5>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">ID</dt>
+            <dd class="col-sm-9">{{ patient.id }}</dd>
+
+            <dt class="col-sm-3">Nom complet</dt>
+            <dd class="col-sm-9">{{ patient.prenom }} {{ patient.nom }}</dd>
+
+            <dt class="col-sm-3">Date de naissance</dt>
+            <dd class="col-sm-9">
+                {% if patient.date_naissance %}
+                    {{ patient.date_naissance.strftime('%d/%m/%Y') }}
+                {% else %}
+                    Non renseignée
+                {% endif %}
+            </dd>
+
+            <dt class="col-sm-3">Téléphone</dt>
+            <dd class="col-sm-9">{{ patient.telephone or 'Non renseigné' }}</dd>
+
+            <dt class="col-sm-3">Adresse</dt>
+            <dd class="col-sm-9">{{ patient.adresse or 'Non renseignée' | safe }}</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('patients.editar', id=patient.id) }}" class="btn btn-warning">
+        <i class="bi bi-pencil"></i> Modifier
+    </a>
+    <a href="{{ url_for('patients.lista') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+</div>
+
+{% endblock %}

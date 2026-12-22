@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Occupation des chambres{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Occupation des chambres par service</h1>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>Service</th>
+                    <th class="text-center">Total chambres</th>
+                    <th class="text-center">Chambres occupées</th>
+                    <th class="text-center">Taux d'occupation</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if results %}
+                    {% for row in results %}
+                    <tr>
+                        <td><strong>{{ row.service }}</strong></td>
+                        <td class="text-center">{{ row.total_chambres }}</td>
+                        <td class="text-center">{{ row.chambres_occupees }}</td>
+                        <td class="text-center">
+                            {% if row.total_chambres > 0 %}
+                                <span class="badge bg-{% if (row.chambres_occupees / row.total_chambres) >= 0.8 %}danger{% elif (row.chambres_occupees / row.total_chambres) >= 0.6 %}warning{% else %}success{% endif %}">
+                                    {{ "%.1f"|format((row.chambres_occupees / row.total_chambres) * 100) }} %
+                                </span>
+                            {% else %}
+                                0 %
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">Aucune donnée disponible</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{{ url_for('reports.index') }}" class="btn btn-secondary mt-3">
+        ← Retour à l'accueil
+    </a>
+</div>
+{% endblock %}

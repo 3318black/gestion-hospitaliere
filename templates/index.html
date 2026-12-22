@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - HospitalDB{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Patients</h6>
+                        <h2>{{ stats.total_patients }}</h2>
+                    </div>
+                    <i class="bi bi-people" style="font-size: 3rem; opacity: 0.5;"></i>
+                </div>
+                <a href="{{ url_for('patients.lista') }}" class="text-white text-decoration-none">
+                    <small>Voir tous <i class="bi bi-arrow-right"></i></small>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Médecins</h6>
+                        <h2>{{ stats.total_medecins }}</h2>
+                    </div>
+                    <i class="bi bi-person-badge" style="font-size: 3rem; opacity: 0.5;"></i>
+                </div>
+                <a href="{{ url_for('medecins.lista') }}" class="text-white text-decoration-none">
+                    <small>Voir tous <i class="bi bi-arrow-right"></i></small>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Admissions</h6>
+                        <h2>{{ stats.total_admissions }}</h2>
+                    </div>
+                    <i class="bi bi-clipboard-plus" style="font-size: 3rem; opacity: 0.5;"></i>
+                </div>
+                <a href="{{ url_for('admissions.index') }}" class="text-white text-decoration-none">
+                    <small>Voir toutes <i class="bi bi-arrow-right"></i></small>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Services</h6>
+                        <h2>{{ stats.total_services }}</h2>
+                    </div>
+                    <i class="bi bi-building" style="font-size: 3rem; opacity: 0.5;"></i>
+                </div>
+                <a href="{{ url_for('services.index') }}" class="text-white text-decoration-none">
+                    <small>Voir tous <i class="bi bi-arrow-right"></i></small>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-calendar-check"></i> Consultations Récentes</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_consultations %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Patient</th>
+                                <th>Médecin</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for consultation in recent_consultations %}
+                            <tr>
+                                <td>{{ consultation.date_consultation.strftime('%d/%m/%Y') }}</td>
+                                <td>{{ consultation.patient.prenom }} {{ consultation.patient.nom }}</td>
+                                <td>Dr. {{ consultation.medecin.prenom }} {{ consultation.medecin.nom }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">Aucune consultation enregistrée</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-door-closed"></i> État des Chambres</h5>
+            </div>
+            <div class="card-body">
+                {% if chambres_stats %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Total</th>
+                                <th>Occupées</th>
+                                <th>Disponibles</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for chambre_stat in chambres_stats %}
+                            <tr>
+                                <td>{{ chambre_stat.service }}</td>
+                                <td>{{ chambre_stat.total }}</td>
+                                <td><span class="badge bg-danger">{{ chambre_stat.occupees }}</span></td>
+                                <td><span class="badge bg-success">{{ chambre_stat.disponibles }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">Aucune chambre enregistrée</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-graph-up"></i> Accès Rapide aux Rapports</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <a href="{{ url_for('reports.admissions_par_service') }}" class="btn btn-outline-primary w-100 py-3">
+                            <i class="bi bi-bar-chart" style="font-size: 2rem;"></i><br>
+                            <strong>Admissions par Service</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{{ url_for('reports.prescriptions_par_medecin') }}" class="btn btn-outline-success w-100 py-3">
+                            <i class="bi bi-file-medical" style="font-size: 2rem;"></i><br>
+                            <strong>Prescriptions par Médecin</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{{ url_for('reports.occupation_chambres') }}" class="btn btn-outline-info w-100 py-3">
+                            <i class="bi bi-door-open" style="font-size: 2rem;"></i><br>
+                            <strong>Occupation des Chambres</strong>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import list_page, action_buttons, empty_row %}
+{% block title %}Consultations{% endblock %}
+{% block content %}
+{% call list_page("Consultations", url_for('consultations.form'), "Nouvelle consultation", ["Date", "Patient", "Médecin", "Notes", "Prescriptions"]) %}
+  {% for c in consultations %}
+  <tr>
+    <td>{{ c.date_consultation.strftime('%d/%m/%Y %H:%M') }}</td>
+    <td>{{ c.patient.nom }} {{ c.patient.prenom }}</td>
+    <td>{{ ('Dr ' ~ c.medecin.nom ~ ' ' ~ c.medecin.prenom) if c.medecin else '-' }}</td>
+    <td>{{ c.notes or '-' }}</td>
+    <td>{{ c.prescriptions|length }}</td>
+    <td class="text-center">{{ action_buttons(url_for('consultations.form', id=c.id), url_for('consultations.supprimer', id=c.id)) }}</td>
+  </tr>
+  {% else %}
+  {{ empty_row(6, "Aucune consultation enregistrée pour le moment.") }}
+  {% endfor %}
+{% endcall %}
+{% endblock %}

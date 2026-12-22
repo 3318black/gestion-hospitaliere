@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_form %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h2 class="mb-4">{{ title }}</h2>
+{{ render_form(form, cancel_url) }}
+{% endblock %}

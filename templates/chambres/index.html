@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import list_page, action_buttons, empty_row %}
+{% block title %}Chambres{% endblock %}
+{% block content %}
+{% call list_page("Chambres", url_for('chambres.form'), "Ajouter une chambre", ["Numéro", "Type", "Service", "État"]) %}
+  {% for c in chambres %}
+  <tr>
+    <td><strong>{{ c.numero }}</strong></td>
+    <td>{{ c.type or '-' }}</td>
+    <td>{{ c.service.nom if c.service else '-' }}</td>
+    <td>
+      {% if c.occupee %}<span class="badge bg-danger">Occupée</span>
+      {% else %}<span class="badge bg-success">Libre</span>{% endif %}
+    </td>
+    <td class="text-center">{{ action_buttons(url_for('chambres.form', id=c.id), url_for('chambres.supprimer', id=c.id)) }}</td>
+  </tr>
+  {% else %}
+  {{ empty_row(5, "Aucune chambre enregistrée pour le moment.") }}
+  {% endfor %}
+{% endcall %}
+{% endblock %}

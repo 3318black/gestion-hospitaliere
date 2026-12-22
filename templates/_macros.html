@@ -1,0 +1,77 @@
+{# Rendu générique : chaque formulaire de module passe par ici, ce qui garde
+   les erreurs de validation et le style Bootstrap identiques partout. #}
+
+{% macro render_field(field) %}
+  {% if field.type == 'BooleanField' %}
+    <div class="form-check mb-3">
+      {{ field(class="form-check-input" + (" is-invalid" if field.errors else "")) }}
+      {{ field.label(class="form-check-label") }}
+    </div>
+  {% else %}
+    <div class="mb-3">
+      {{ field.label(class="form-label") }}
+      {% set css = "form-select" if field.type == 'SelectField' else "form-control" %}
+      {% if field.type == 'TextAreaField' %}
+        {{ field(class=css + (" is-invalid" if field.errors else ""), rows=4) }}
+      {% else %}
+        {{ field(class=css + (" is-invalid" if field.errors else "")) }}
+      {% endif %}
+      {% for error in field.errors %}
+        <div class="invalid-feedback d-block">{{ error }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endmacro %}
+
+{% macro render_form(form, cancel_url) %}
+<div class="card">
+  <div class="card-body">
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+      {% for field in form if field.type not in ('CSRFTokenField', 'HiddenField', 'SubmitField') %}
+        {{ render_field(field) }}
+      {% endfor %}
+      <div class="mt-4">
+        {{ form.submit(class="btn btn-success") }}
+        <a href="{{ cancel_url }}" class="btn btn-secondary ms-2">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro action_buttons(edit_url, delete_url) %}
+  <a href="{{ edit_url }}" class="btn btn-sm btn-warning" title="Modifier"><i class="bi bi-pencil"></i></a>
+  <form method="POST" action="{{ delete_url }}" class="d-inline" onsubmit="return confirm('Supprimer cet élément ?');">
+    {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+    <button type="submit" class="btn btn-sm btn-danger" title="Supprimer"><i class="bi bi-trash"></i></button>
+  </form>
+{% endmacro %}
+
+{% macro list_page(title, add_url, add_label, headers) %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">{{ title }}</h2>
+  <a href="{{ add_url }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> {{ add_label }}</a>
+</div>
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover table-striped mb-0 align-middle">
+        <thead>
+          <tr>
+            {% for h in headers %}<th>{{ h }}</th>{% endfor %}
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ caller() }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro empty_row(colspan, message) %}
+<tr><td colspan="{{ colspan }}" class="text-center py-4 text-muted">{{ message }}</td></tr>
+{% endmacro %}

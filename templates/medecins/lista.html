@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import list_page, empty_row %}
+{% block title %}Médecins{% endblock %}
+{% block content %}
+{% call list_page("Médecins", url_for('medecins.nuevo'), "Ajouter un médecin", ["Nom", "Prénom", "Spécialité", "Service", "Consultations"]) %}
+  {% for m in medecins %}
+  <tr>
+    <td><strong>{{ m.nom }}</strong></td>
+    <td>{{ m.prenom }}</td>
+    <td>{{ m.specialite or '-' }}</td>
+    <td>{{ m.service.nom if m.service else '-' }}</td>
+    <td>{{ m.consultations|length }}</td>
+    <td class="text-center">
+      <a href="{{ url_for('medecins.editar', id=m.id) }}" class="btn btn-sm btn-warning" title="Modifier"><i class="bi bi-pencil"></i></a>
+      <form method="POST" action="{{ url_for('medecins.delete', id=m.id) }}" class="d-inline" onsubmit="return confirm('Supprimer ce médecin ?');">
+        <button type="submit" class="btn btn-sm btn-danger" title="Supprimer"><i class="bi bi-trash"></i></button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  {{ empty_row(6, "Aucun médecin enregistré. Créez d'abord un service : chaque médecin y est rattaché.") }}
+  {% endfor %}
+{% endcall %}
+{% endblock %}

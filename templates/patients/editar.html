@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Modifier patient{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Modifier le patient</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    {{ form.nom.label(class="form-label") }}
+                    {{ form.nom(class="form-control") }}
+                    {% for error in form.nom.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form.prenom.label(class="form-label") }}
+                    {{ form.prenom(class="form-control") }}
+                    {% for error in form.prenom.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="col-md-4">
+                    {{ form.date_naissance.label(class="form-label") }}
+                    {{ form.date_naissance(class="form-control") }}
+                    {% for error in form.date_naissance.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="col-md-8">
+                    {{ form.telephone.label(class="form-label") }}
+                    {{ form.telephone(class="form-control") }}
+                    {% for error in form.telephone.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="col-12">
+                    {{ form.adresse.label(class="form-label") }}
+                    {{ form.adresse(class="form-control", rows=3) }}
+                    {% for error in form.adresse.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Mettre à jour
+                </button>
+                <a href="{{ url_for('patients.lista') }}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

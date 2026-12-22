@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import list_page, action_buttons, empty_row %}
+{% block title %}Prescriptions{% endblock %}
+{% block content %}
+{% call list_page("Prescriptions", url_for('prescriptions.form'), "Nouvelle prescription", ["Date", "Patient", "Médecin", "Médicaments", "Instructions"]) %}
+  {% for p in prescriptions %}
+  <tr>
+    <td>{{ p.date_prescription.strftime('%d/%m/%Y') }}</td>
+    <td>{{ p.consultation.patient.nom }} {{ p.consultation.patient.prenom }}</td>
+    <td>{{ ('Dr ' ~ p.consultation.medecin.nom) if p.consultation.medecin else '-' }}</td>
+    <td>
+      {% for ligne in p.medicaments %}
+        <span class="badge bg-info text-dark">{{ ligne.medicament.nom }} × {{ ligne.quantite }}</span>
+      {% else %}-{% endfor %}
+    </td>
+    <td>{{ p.instructions or '-' }}</td>
+    <td class="text-center">{{ action_buttons(url_for('prescriptions.form', id=p.id), url_for('prescriptions.supprimer', id=p.id)) }}</td>
+  </tr>
+  {% else %}
+  {{ empty_row(6, "Aucune prescription enregistrée pour le moment.") }}
+  {% endfor %}
+{% endcall %}
+{% endblock %}

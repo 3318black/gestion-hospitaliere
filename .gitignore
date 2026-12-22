@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Configuration locale et bases de données
+.env
+instance/
+*.db
+
+# Thème d'interface tiers (kelvink96/hospital-admin) : publié sans licence,
+# donc non redistribuable, et inutilisé par les templates.
+static/

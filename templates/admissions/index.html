@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import list_page, action_buttons, empty_row %}
+{% block title %}Admissions{% endblock %}
+{% block content %}
+{% call list_page("Admissions", url_for('admissions.form'), "Nouvelle admission", ["Patient", "Chambre", "Admission", "Sortie", "Motif"]) %}
+  {% for a in admissions %}
+  <tr>
+    <td>{{ a.patient.nom }} {{ a.patient.prenom }}</td>
+    <td>{{ a.chambre.numero if a.chambre else '-' }}</td>
+    <td>{{ a.date_admission.strftime('%d/%m/%Y') }}</td>
+    <td>
+      {% if a.date_sortie %}{{ a.date_sortie.strftime('%d/%m/%Y') }}
+      {% else %}<span class="badge bg-primary">En cours</span>{% endif %}
+    </td>
+    <td>{{ a.raison or '-' }}</td>
+    <td class="text-center">{{ action_buttons(url_for('admissions.form', id=a.id), url_for('admissions.supprimer', id=a.id)) }}</td>
+  </tr>
+  {% else %}
+  {{ empty_row(6, "Aucune admission enregistrée pour le moment.") }}
+  {% endfor %}
+{% endcall %}
+{% endblock %}

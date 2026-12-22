@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import list_page, action_buttons, empty_row %}
+{% block title %}Médicaments{% endblock %}
+{% block content %}
+{% call list_page("Médicaments", url_for('medicaments.form'), "Ajouter un médicament", ["Nom", "Description", "Stock"]) %}
+  {% for m in medicaments %}
+  <tr>
+    <td><strong>{{ m.nom }}</strong></td>
+    <td>{{ m.description or '-' }}</td>
+    <td>
+      {% if (m.stock or 0) == 0 %}<span class="badge bg-danger">Rupture</span>
+      {% else %}{{ m.stock }}{% endif %}
+    </td>
+    <td class="text-center">{{ action_buttons(url_for('medicaments.form', id=m.id), url_for('medicaments.supprimer', id=m.id)) }}</td>
+  </tr>
+  {% else %}
+  {{ empty_row(4, "Aucun médicament enregistré pour le moment.") }}
+  {% endfor %}
+{% endcall %}
+{% endblock %}
